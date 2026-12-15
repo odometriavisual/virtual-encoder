@@ -103,6 +103,9 @@ class ModoOdometro:
             case _, ("Erro", message):
                 self.estado = EstadoErro(self.ve, message)
 
+            case EstadoReadyOdometro(), "reset_modo_odometro":
+                self.estado = EstadoReadyOdometro(self.ve)
+
             case EstadoErro(), "return_from_error":
                 self.estado = EstadoReadyOdometro(self.ve)
 

@@ -30,6 +30,8 @@ class Config:
 
     imu_mode: str = "absolute"
 
+    pulser_step: float = 1
+
     camera_spatial_resolution: int = 1
     camera_exposure: int | None = None
     camera_min_exposure: int = 75

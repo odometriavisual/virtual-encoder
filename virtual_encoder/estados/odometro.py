@@ -17,18 +17,18 @@ class Pulser:
         self.position_now = np.array([0.0, 0.0])
 
     def pulse(self, pending_displacement):
-        step = 1 / self.ve.spatial_resolution
+        step_px = self.ve.config.pulser_step / self.ve.spatial_resolution
 
         for i in range(2):
-            if pending_displacement[i] > step:
+            if pending_displacement[i] > step_px:
                 self.ve.encoders[i].send_pulse("+")
                 self.position_now[i] += 1
-                pending_displacement[i] -= step
+                pending_displacement[i] -= step_px
 
-            elif pending_displacement[i] < -step:
+            elif pending_displacement[i] < -step_px:
                 self.ve.encoders[i].send_pulse("-")
                 self.position_now[i] -= 1
-                pending_displacement[i] += step
+                pending_displacement[i] += step_px
 
         travel_vec = self.position_now - self.center_position
         travel_dist = np.linalg.norm(travel_vec)

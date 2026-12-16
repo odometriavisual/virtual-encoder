@@ -57,6 +57,45 @@ function Aquisicao({sr}) {
   )
 }
 
+function PulsadorDeUltrassom() {
+  const [pulserStep, setPulserStep] = useState("1");
+  const [isValid, setIsValid] = useState(true);
+
+  useEffect(() => {
+    encoder_api.get_pulser_step().then(val => {
+      setPulserStep(val);
+      setIsValid(true);
+    });
+  }, []);
+
+  const updatePulserStep = value => {
+    const float_value = parseFloat(value);
+    const valid = !Number.isNaN(float_value) && /^[0-9]+(\.)?[0-9]*$/.test(value);
+
+    setIsValid(valid);
+    setPulserStep(value);
+
+    if (valid) {
+      encoder_api.set_pulser_step(float_value).then(() => { });
+    }
+  };
+
+  console.log("Pulsador de ultrassom")
+
+  return (
+    <section>
+      <span> Pulsador de ultrassom </span>
+      <label>
+        <span class="tooltip"> Tamanho do passo do encoder configurado pulsador de ultrassom. O tamanho do step indica a cada quantos mm o encoder envia um pulso de odometria para o pulsador de ultrassom. </span>
+
+        <span> Step do encoder / (mm) </span>
+
+        <input className={isValid? "": "invalid"} type="text" value={pulserStep} onInput={ev => updatePulserStep(ev.target.value)} />
+      </label>
+    </section>
+  )
+}
+
 function Filtros() {
   const { status } = useEncoder();
   const [zonaMorta, setZonaMorta] = useState(0.1);
@@ -173,7 +212,6 @@ function SoftwareUpdate() {
   )
 }
 
-
 function Aquisicoes() {
   return (
     <section>
@@ -196,6 +234,7 @@ export function ModalConfig() {
       <span class="modal-titulo">Configurações</span>
       <span class="modal-close" onClick={() => set_modal(null)}>&times;</span>
 
+      <PulsadorDeUltrassom />
       <Aquisicoes />
       <Filtros />
       <SoftwareUpdate />

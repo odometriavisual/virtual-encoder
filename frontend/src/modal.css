@@ -227,6 +227,10 @@
          input {
            width: 50%;
            box-sizing: border-box;
+
+           &.invalid {
+             border-color: hsl(0deg, 60%, 50%);
+           }
          }
 
          button {

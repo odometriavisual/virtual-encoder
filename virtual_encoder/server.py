@@ -215,12 +215,19 @@ class WebuiApp:
             self.ve.config.put_key("dead_zone", request.json["value"])
             return "", 200
 
-        @self.app.route("/pulser_step/<value>", methods=["POST"])
-        def set_pulser_step(value):
-            self.ve.config.put_key("pulser_step", float(value))
-            self.ve.send_event("reset_modo_odometro")
-            return "", 200
+        @self.app.route("/pulser_step", methods=["GET"])
+        def get_pulser_step():
+            return { "value": self.ve.config.pulser_step }
 
+        @self.app.route("/pulser_step", methods=["POST"])
+        def set_pulser_step():
+            step = request.json["value"]
+
+            if type(step) == float or type(step) == int:
+                self.ve.config.put_key("pulser_step", request.json["value"])
+                self.ve.send_event("reset_modo_odometro")
+
+            return "", 200
 
         @self.app.route("/set_exposure/<int:value>", methods=["POST"])
         def set_exposure(value):
